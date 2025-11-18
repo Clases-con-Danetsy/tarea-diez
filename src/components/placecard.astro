@@ -1,0 +1,91 @@
+---
+const { title, image, icon } = Astro.props;
+
+/**
+ * Convierte emojis comunes a tus iconos SVG YESICON originales.
+ */
+const mapEmojiToIcon = (emoji) => {
+  switch (emoji) {
+    case "🍽️": return "restaurant";
+    case "☕": return "coffee";
+    case "🍕": return "pizza";
+    case "🍔": return "burger";
+    case "🍣": return "sushi";
+    case "🍰": return "cake";
+    case "🍹": return "cocktail";
+    default: return "default";
+  }
+};
+
+const selectedIcon = mapEmojiToIcon(icon);
+
+/**
+ * SVG inline según el icono seleccionado.
+ */
+const Icon = (name) => {
+  switch (name) {
+    case "restaurant":
+      return `<svg class="w-8 h-8 text-black group-hover:text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h2v8H7zM11 3h2v8h-2zM15 3h2v8h-2zM4 12h16v2H4zM6 14h12v6H6z"/></svg>`;
+    case "coffee":
+      return `<svg class="w-8 h-8 text-black group-hover:text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h1a3 3 0 010 6h-1v1a3 3 0 01-3 3H6a3 3 0 01-3-3V6a3 3 0 013-3h9a3 3 0 013 3v2zM18 6v2h1a1 1 0 100-2h-1z"/></svg>`;
+    case "pizza":
+      return `<svg class="w-8 h-8 text-black group-hover:text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 15 10-15L12 2zm0 3.3l5.2 3L12 15 6.8 8.3 12 5.3z"/></svg>`;
+    case "burger":
+      return `<svg class="w-8 h-8 text-black group-hover:text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10h18v2H3v-2zm0 4h18v2H3v-2zM4 6h16v2H4V6z"/></svg>`;
+    case "sushi":
+      return `<svg class="w-8 h-8 text-black group-hover:text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M21 7l-9 9-4-4L17 3l4 4zM2 21h20v-2H2v2z"/></svg>`;
+    case "cake":
+      return `<svg class="w-8 h-8 text-black group-hover:text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.5 3H18l-3 3 1.2 6H7.8L9 8 6 5h4.5L12 2zM4 20h16v2H4v-2z"/></svg>`;
+    case "cocktail":
+      return `<svg class="w-8 h-8 text-black group-hover:text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8l-1 6H9L8 2zM6 10h12v2l-3 8H9l-3-8v-2z"/></svg>`;
+    default:
+      return `<svg class="w-8 h-8 text-black group-hover:text-white" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>`;
+  }
+};
+---
+
+<div class="relative group w-[260px] h-[380px] rounded-[150px] overflow-hidden cursor-pointer transition-all duration-500">
+
+  <!-- Imagen -->
+  <img
+    src={image}
+    alt={title}
+    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+  />
+
+  <!-- Oscurecer en hover -->
+  <div class="absolute inset-0 bg-black/25 transition-all duration-500 group-hover:bg-black/40"></div>
+
+  <!-- Gradiente azul -->
+  <div class="absolute inset-0 bg-gradient-to-t from-blue-600/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+  <!-- Contenido -->
+  <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4">
+
+    <!-- Icono redondo -->
+    <div class="w-16 h-16 flex items-center justify-center rounded-full bg-white border-4 border-white transition-all duration-300 group-hover:bg-black group-hover:border-white">
+      <div class="inline-block" set:html={Icon(selectedIcon)}></div>
+    </div>
+
+    <!-- Título -->
+    <p class="text-2xl font-bold text-center mt-3 transform transition-all duration-300 group-hover:-translate-y-1 group-hover:drop-shadow-xl">
+      {title}
+    </p>
+
+    <!-- Flecha -->
+    <div class="mt-4">
+      <svg
+        class="w-10 h-10 text-white opacity-0 translate-y-3 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Sombra inferior -->
+  <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 w-48 h-6 rounded-full bg-black/20 opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-2"></div>
+
+</div>
